@@ -9,7 +9,13 @@
     <Project Path="src/Modules/Identity/Identity.DataAccess/Identity.DataAccess.csproj" Id="10610b50-dc0d-4a5a-9cde-b75446b156e0" />
     <Project Path="src/Modules/Identity/Identity.HttpApi/Identity.HttpApi.csproj" Id="47b3c48f-cad7-4fa8-9ae8-1ac0cb93c293" />
   </Folder>
+  <Folder Name="/src/Modules/Survey/">
+    <Project Path="src/Modules/Survey/Survey.Application/Survey.Application.csproj" Id="6b7745e0-790c-490d-bdb6-5001d0c96a79" />
+    <Project Path="src/Modules/Survey/Survey.DataAccess/Survey.DataAccess.csproj" Id="1e43c582-8afe-427a-bbbd-c65d2b29a78c" />
+    <Project Path="src/Modules/Survey/Survey.HttpApi/Survey.HttpApi.csproj" Id="a335ecc0-f017-4d55-8380-b683c4831b2f" />
+  </Folder>
   <Folder Name="/src/Shared/">
+    <Project Path="src/Shared/Shared.Contracts/Shared.Contracts.csproj" Id="2580c780-9ede-41fb-b847-4e89bd40b72f" />
     <Project Path="src/Shared/SharedKernel/SharedKernel.csproj" Id="1956c845-ddff-40a0-9371-229bf88bed37" />
   </Folder>
 </Solution>
