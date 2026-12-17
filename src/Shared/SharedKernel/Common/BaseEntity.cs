@@ -3,9 +3,9 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace SharedKernel.Common;
 
-public abstract class BaseEntity 
+public abstract class BaseEntity<TKey> 
 {
-    public int Id { get; set; }
+    public TKey Id { get; set; } = default!;
     
     // Auditing
     public DateTime CreatedAt { get; set; } = DateTime.Now;
@@ -19,7 +19,7 @@ public abstract class BaseEntity
     public string? DeletedBy { get; set; }
 }
 
-public abstract class BaseEntityConfiguration<T> : IEntityTypeConfiguration<T> where T : BaseEntity
+public abstract class BaseEntityConfiguration<T, TKey> : IEntityTypeConfiguration<T> where T : BaseEntity<TKey>
 {
     public virtual void Configure(EntityTypeBuilder<T> builder)
     {
