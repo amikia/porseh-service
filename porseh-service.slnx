@@ -1,0 +1,20 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/Host/">
+    <Project Path="src/Host/porseh-service-api/porseh-service-api.csproj" Id="c316bea2-8ea8-4442-ae8b-0c3afdf87761" />
+  </Folder>
+  <Folder Name="/src/Modules/" />
+  <Folder Name="/src/Modules/Authentication/">
+    <Project Path="src/Modules/Authentication/Authentication.Application/Authentication.Application.csproj" Id="5813d7f3-fb74-47dd-9136-3aaa672bc4ce" />
+    <Project Path="src/Modules/Authentication/Authentication.DataAccess/Authentication.DataAccess.csproj" Id="10610b50-dc0d-4a5a-9cde-b75446b156e0" />
+    <Project Path="src/Modules/Authentication/Authentication.HttpApi/Authentication.HttpApi.csproj" Id="47b3c48f-cad7-4fa8-9ae8-1ac0cb93c293" />
+  </Folder>
+  <Folder Name="/src/Modules/Captcha/">
+    <Project Path="src/Modules/Captcha/Captcha.Application/Captcha.Application.csproj" Id="515c40db-ff25-4daa-8454-dd4afaf440ca" />
+    <Project Path="src/Modules/Captcha/Captcha.DataAccess/Captcha.DataAccess.csproj" Id="cb6589b0-44d8-4e08-bf1b-8a2ba32ee050" />
+    <Project Path="src/Modules/Captcha/Captcha.HttpApi/Captcha.HttpApi.csproj" />
+  </Folder>
+  <Folder Name="/src/Shared/">
+    <Project Path="src/Shared/SharedKernel/SharedKernel.csproj" Id="1956c845-ddff-40a0-9371-229bf88bed37" />
+  </Folder>
+</Solution>
