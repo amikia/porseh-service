@@ -9,7 +9,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\Modules\Authentication\Authentication.HttpApi\Authentication.HttpApi.csproj" />
-    <ProjectReference Include="..\..\Modules\Captcha\Captcha.HttpApi\Captcha.HttpApi.csproj" />
   </ItemGroup>
 
 </Project>
