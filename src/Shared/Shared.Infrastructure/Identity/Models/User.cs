@@ -2,7 +2,7 @@
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using SharedKernel.Common;
 
-namespace Identity.DataAccess.Models;
+namespace Shared.Infrastructure.Identity.Models;
 
 public class User : BaseEntity<Guid>
 {

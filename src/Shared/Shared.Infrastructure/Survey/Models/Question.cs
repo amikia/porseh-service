@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Shared.Contracts.Survey.Enums;
 using SharedKernel.Common;
 
-namespace Survey.DataAccess.Models;
+namespace Shared.Infrastructure.Survey.Models;
 
 public class Question : BaseEntity<int>
 {

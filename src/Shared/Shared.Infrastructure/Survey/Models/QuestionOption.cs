@@ -1,7 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using SharedKernel.Common;
 
-namespace Survey.DataAccess.Models;
+namespace Shared.Infrastructure.Survey.Models;
 
 public class QuestionOption : BaseEntity<int>
 {

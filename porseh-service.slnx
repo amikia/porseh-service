@@ -16,6 +16,7 @@
   </Folder>
   <Folder Name="/src/Shared/">
     <Project Path="src/Shared/Shared.Contracts/Shared.Contracts.csproj" Id="2580c780-9ede-41fb-b847-4e89bd40b72f" />
+    <Project Path="src/Shared/Shared.Infrastructure/Shared.Infrastructure.csproj" Id="7e7c536e-36ab-4fd2-8685-a6afb5f9996f" />
     <Project Path="src/Shared/SharedKernel/SharedKernel.csproj" Id="1956c845-ddff-40a0-9371-229bf88bed37" />
   </Folder>
 </Solution>
