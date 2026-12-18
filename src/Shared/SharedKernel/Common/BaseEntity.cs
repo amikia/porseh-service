@@ -3,10 +3,8 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace SharedKernel.Common;
 
-public abstract class BaseEntity<TKey> 
+public class TheBaseEntity
 {
-    public TKey Id { get; set; } = default!;
-    
     // Auditing
     public DateTime CreatedAt { get; set; } = DateTime.Now;
     public DateTime? UpdatedAt { get; set; }
@@ -16,6 +14,11 @@ public abstract class BaseEntity<TKey>
     // Soft Delete
     public bool IsDeleted { get; set; } = false;
     public DateTime? DeletedAt { get; set; }
+}
+
+public abstract class BaseEntity<TKey> : TheBaseEntity
+{
+    public TKey Id { get; set; } = default!;
 }
 
 public abstract class BaseEntityConfiguration<T, TKey> : IEntityTypeConfiguration<T> where T : BaseEntity<TKey>

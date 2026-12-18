@@ -6,6 +6,7 @@ namespace Shared.Infrastructure.IdentityInfra.Models;
 
 public class User : BaseEntity<Guid>
 {
+    public required string UserName { get; set; }
     public string FirstName { get; set; } = string.Empty;
     public string LastName { get; set; } = string.Empty;
     public string PasswordHash { get; set; } = string.Empty;
