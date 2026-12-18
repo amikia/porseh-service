@@ -16,7 +16,6 @@ public abstract class BaseEntity<TKey>
     // Soft Delete
     public bool IsDeleted { get; set; } = false;
     public DateTime? DeletedAt { get; set; }
-    public string? DeletedBy { get; set; }
 }
 
 public abstract class BaseEntityConfiguration<T, TKey> : IEntityTypeConfiguration<T> where T : BaseEntity<TKey>
@@ -46,12 +45,5 @@ public abstract class BaseEntityConfiguration<T, TKey> : IEntityTypeConfiguratio
 
         builder.Property(x => x.DeletedAt)
             .IsRequired(false);
-
-        builder.Property(x => x.DeletedBy)
-            .HasMaxLength(255)
-            .IsRequired(false);
-
-        // Global Query Filter - exclude soft-deleted entities by default
-        builder.HasQueryFilter(x => !x.IsDeleted);
     }
 }

@@ -2,7 +2,7 @@
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using SharedKernel.Common;
 
-namespace Shared.Infrastructure.Identity.Models;
+namespace Shared.Infrastructure.IdentityInfra.Models;
 
 public class Role : BaseEntity<Guid>
 {
