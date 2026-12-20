@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk.Web">
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
@@ -8,7 +8,12 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\Modules\Authentication\Authentication.HttpApi\Authentication.HttpApi.csproj" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Modules\Identity\Identity.HttpApi\Identity.HttpApi.csproj" />
+    <ProjectReference Include="..\..\Modules\Survey\Survey.HttpApi\Survey.HttpApi.csproj" />
   </ItemGroup>
 
 </Project>

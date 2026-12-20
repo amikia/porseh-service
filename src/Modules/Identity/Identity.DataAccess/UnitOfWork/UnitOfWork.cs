@@ -1,25 +1,27 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
-using Shared.Infrastructure.IdentityInfra.Context;
+using Shared.Infrastructure.Identity.Context;
+using Shared.Infrastructure.SharedContextServices;
 using SharedKernel.Common;
 
 namespace Identity.DataAccess.UnitOfWork;
 
 public class UnitOfWork : IUnitOfWork
 {
-
-
     private readonly IdentityDbContext _context;
+    private readonly IUserService _userService;
 
     public UnitOfWork
         (
-            IdentityDbContext context
+            IdentityDbContext context,
+            IUserService userService
         )
     {
         _context = context;
+        _userService = userService;
     }
 
-    public async Task<int> CommitAsync(CancellationToken cancesllationToken)
+    public async Task<int> CommitAsync(CancellationToken cancellationToken)
     {
         try
         {
@@ -40,6 +42,8 @@ public class UnitOfWork : IUnitOfWork
                     ((TheBaseEntity)entityEntry.Entity).CreatedBy = currentUser;
                 }
             }
+
+            return await _context.SaveChangesAsync(cancellationToken);
         }
         catch (Exception ex)
         {

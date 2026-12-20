@@ -1,11 +1,11 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using Shared.Infrastructure.SurveyInfra.Models;
+using Shared.Infrastructure.Survey.Models;
 
-namespace Shared.Infrastructure.SurveyInfra.Context;
+namespace Shared.Infrastructure.Survey.Context;
 
 public class SurveyDbContext(DbContextOptions<SurveyDbContext> options) : DbContext(options)
 {
-    public DbSet<Survey> Surveys { get; set; }
+    public DbSet<SurveyForm> SurveyForms { get; set; }
     public DbSet<Question> Questions { get; set; }
     public DbSet<QuestionOption> QuestionOptions { get; set; }
     public DbSet<Response> Responses { get; set; }

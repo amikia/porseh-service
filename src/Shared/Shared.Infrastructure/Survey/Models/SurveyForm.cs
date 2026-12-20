@@ -3,9 +3,9 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Shared.Contracts.Survey.Enums;
 using SharedKernel.Common;
 
-namespace Shared.Infrastructure.SurveyInfra.Models;
+namespace Shared.Infrastructure.Survey.Models;
 
-public class Survey : BaseEntity<int>
+public class SurveyForm : BaseEntity<Guid>
 {
     public string Title { get; set; } = string.Empty;
     public string? Description { get; set; }
@@ -24,9 +24,9 @@ public class Survey : BaseEntity<int>
     public ICollection<Response> Responses { get; set; } = new List<Response>();
 }
 
-public class SurveyConfiguration : BaseEntityConfiguration<Survey, int>
+public class SurveyFormConfiguration : BaseEntityConfiguration<SurveyForm, Guid>
 {
-    public override void Configure(EntityTypeBuilder<Survey> builder)
+    public override void Configure(EntityTypeBuilder<SurveyForm> builder)
     {
         base.Configure(builder);
 
@@ -56,13 +56,13 @@ public class SurveyConfiguration : BaseEntityConfiguration<Survey, int>
 
         // Relationships
         builder.HasMany(x => x.Questions)
-            .WithOne(x => x.Survey)
-            .HasForeignKey(x => x.SurveyId)
+            .WithOne(x => x.SurveyForm)
+            .HasForeignKey(x => x.SurveyFormId)
             .OnDelete(DeleteBehavior.Cascade);
 
         builder.HasMany(x => x.Responses)
-            .WithOne(x => x.Survey)
-            .HasForeignKey(x => x.SurveyId)
+            .WithOne(x => x.SurveyForm)
+            .HasForeignKey(x => x.SurveyFormId)
             .OnDelete(DeleteBehavior.Cascade);
     }
 }

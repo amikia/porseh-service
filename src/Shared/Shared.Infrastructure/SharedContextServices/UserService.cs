@@ -1,7 +1,7 @@
 ﻿using Dapper;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
-using Shared.Infrastructure.IdentityInfra.Context;
+using Shared.Infrastructure.Identity.Context;
 using SharedKernel.Exceptions;
 using System.Security.Claims;
 

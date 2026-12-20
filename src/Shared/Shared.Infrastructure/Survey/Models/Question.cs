@@ -3,11 +3,11 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Shared.Contracts.Survey.Enums;
 using SharedKernel.Common;
 
-namespace Shared.Infrastructure.SurveyInfra.Models;
+namespace Shared.Infrastructure.Survey.Models;
 
 public class Question : BaseEntity<int>
 {
-    public int SurveyId { get; set; }
+    public Guid SurveyFormId { get; set; }
     public string Text { get; set; } = string.Empty;
     public QuestionType Type { get; set; }
     public int Order { get; set; }
@@ -20,7 +20,7 @@ public class Question : BaseEntity<int>
     public string? MaxLabel { get; set; }
 
     // Navigation
-    public Survey? Survey { get; set; }
+    public SurveyForm? SurveyForm { get; set; }
     public ICollection<QuestionOption> Options { get; set; } = new List<QuestionOption>();
     public ICollection<Answer> Answers { get; set; } = new List<Answer>();
 }
@@ -31,7 +31,7 @@ public class QuestionConfiguration : BaseEntityConfiguration<Question, int>
     {
         base.Configure(builder);
 
-        builder.Property(x => x.SurveyId)
+        builder.Property(x => x.SurveyFormId)
             .IsRequired();
 
         builder.Property(x => x.Text)

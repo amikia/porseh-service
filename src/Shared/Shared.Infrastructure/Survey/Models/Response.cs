@@ -2,11 +2,11 @@
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using SharedKernel.Common;
 
-namespace Shared.Infrastructure.SurveyInfra.Models;
+namespace Shared.Infrastructure.Survey.Models;
 
-public class Response : BaseEntity<int>
+public class Response : BaseEntity<Guid>
 {
-    public int SurveyId { get; set; }
+    public Guid SurveyFormId { get; set; }
     public Guid? RespondentUserId { get; set; }
     public string? RespondentEmail { get; set; }
     public string? RespondentName { get; set; }
@@ -15,17 +15,17 @@ public class Response : BaseEntity<int>
     public string? UserAgent { get; set; }
 
     // Navigation
-    public Survey? Survey { get; set; }
+    public SurveyForm? SurveyForm { get; set; }
     public ICollection<Answer> Answers { get; set; } = new List<Answer>();
 }
 
-public class ResponseConfiguration : BaseEntityConfiguration<Response, int>
+public class ResponseConfiguration : BaseEntityConfiguration<Response, Guid>
 {
     public override void Configure(EntityTypeBuilder<Response> builder)
     {
         base.Configure(builder);
 
-        builder.Property(x => x.SurveyId)
+        builder.Property(x => x.SurveyFormId)
             .IsRequired();
 
         builder.Property(x => x.RespondentUserId)

@@ -1,7 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using Shared.Infrastructure.IdentityInfra.Models;
+using Shared.Infrastructure.Identity.Models;
 
-namespace Shared.Infrastructure.IdentityInfra.Context;
+namespace Shared.Infrastructure.Identity.Context;
 
 public class IdentityDbContext(DbContextOptions<IdentityDbContext> options) : DbContext(options)
 {

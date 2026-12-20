@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
-using Shared.Infrastructure.SurveyInfra.Context;
+using Shared.Infrastructure.SharedContextServices;
+using Shared.Infrastructure.Survey.Context;
 using SharedKernel.Common;
 
 namespace Survey.DataAccess.UnitOfWork;
@@ -8,16 +9,19 @@ namespace Survey.DataAccess.UnitOfWork;
 public class UnitOfWork : IUnitOfWork
 {
     private readonly SurveyDbContext _context;
+    private readonly IUserService _userService;
 
     public UnitOfWork
         (
-            SurveyDbContext context
+            SurveyDbContext context,
+            UserService userService
         )
     {
         _context = context;
+        _userService = userService;
     }
 
-    public async Task<int> CommitAsync(CancellationToken cancesllationToken)
+    public async Task<int> CommitAsync(CancellationToken cancellationToken)
     {
         try
         {
@@ -38,6 +42,8 @@ public class UnitOfWork : IUnitOfWork
                     ((TheBaseEntity)entityEntry.Entity).CreatedBy = currentUser;
                 }
             }
+
+            return await _context.SaveChangesAsync(cancellationToken);
         }
         catch (Exception ex)
         {
