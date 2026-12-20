@@ -4,11 +4,11 @@ using SharedKernel.GenericRepositories;
 
 namespace Survey.DataAccess.Repositories;
 
-public interface IQuestionRepository : IRepository<QuestionOption, int>
+public interface IQuestionRepository : IRepository<Question, int>
 {
 }
 
-public class QuestionRepository : Repository<QuestionOption, SurveyDbContext, int>, IQuestionOptionRepository
+public class QuestionRepository : Repository<Question, SurveyDbContext, int>, IQuestionRepository
 {
     public QuestionRepository(SurveyDbContext context) : base(context)
     {
