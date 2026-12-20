@@ -72,11 +72,11 @@ public class QuestionConfiguration : BaseEntityConfiguration<Question, int>
         builder.HasMany(x => x.Options)
             .WithOne(x => x.Question)
             .HasForeignKey(x => x.QuestionId)
-            .OnDelete(DeleteBehavior.Cascade);
+            .OnDelete(DeleteBehavior.Restrict);
 
         builder.HasMany(x => x.Answers)
             .WithOne(x => x.Question)
             .HasForeignKey(x => x.QuestionId)
-            .OnDelete(DeleteBehavior.Cascade);
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }

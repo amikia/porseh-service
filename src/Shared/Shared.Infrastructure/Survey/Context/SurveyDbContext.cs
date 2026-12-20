@@ -14,9 +14,13 @@ public class SurveyDbContext(DbContextOptions<SurveyDbContext> options) : DbCont
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
-
         builder.HasDefaultSchema("SURVEY");
 
-        builder.ApplyConfigurationsFromAssembly(typeof(SurveyDbContext).Assembly);
+        // Apply only Survey configurations
+        builder.ApplyConfiguration(new SurveyFormConfiguration());
+        builder.ApplyConfiguration(new QuestionConfiguration());
+        builder.ApplyConfiguration(new QuestionOptionConfiguration());
+        builder.ApplyConfiguration(new ResponseConfiguration());
+        builder.ApplyConfiguration(new AnswerConfiguration());
     }
 }

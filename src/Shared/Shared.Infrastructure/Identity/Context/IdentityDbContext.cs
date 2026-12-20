@@ -14,9 +14,12 @@ public class IdentityDbContext(DbContextOptions<IdentityDbContext> options) : Db
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
-
         builder.HasDefaultSchema("IDENTITY");
 
-        builder.ApplyConfigurationsFromAssembly(typeof(IdentityDbContext).Assembly);
+        // Apply only Identity configurations
+        builder.ApplyConfiguration(new UserConfiguration());
+        builder.ApplyConfiguration(new RoleConfiguration());
+        builder.ApplyConfiguration(new UserRoleConfiguration());
+        builder.ApplyConfiguration(new RefreshTokenConfiguration());
     }
 }

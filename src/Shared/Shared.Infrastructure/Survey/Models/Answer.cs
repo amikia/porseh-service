@@ -5,7 +5,7 @@ namespace Shared.Infrastructure.Survey.Models;
 
 public class Answer : BaseEntity<int>
 {
-    public int ResponseId { get; set; }
+    public Guid ResponseId { get; set; }
     public int QuestionId { get; set; }
     public string? TextValue { get; set; }
     public int? NumericValue { get; set; }

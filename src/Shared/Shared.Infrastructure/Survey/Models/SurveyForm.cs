@@ -58,11 +58,11 @@ public class SurveyFormConfiguration : BaseEntityConfiguration<SurveyForm, Guid>
         builder.HasMany(x => x.Questions)
             .WithOne(x => x.SurveyForm)
             .HasForeignKey(x => x.SurveyFormId)
-            .OnDelete(DeleteBehavior.Cascade);
+            .OnDelete(DeleteBehavior.Restrict);
 
         builder.HasMany(x => x.Responses)
             .WithOne(x => x.SurveyForm)
             .HasForeignKey(x => x.SurveyFormId)
-            .OnDelete(DeleteBehavior.Cascade);
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }

@@ -36,6 +36,6 @@ public class RefreshTokenConfiguration : BaseEntityConfiguration<RefreshToken, G
         builder.HasOne(x => x.User)
             .WithMany()
             .HasForeignKey(x => x.UserId)
-            .OnDelete(DeleteBehavior.Cascade);
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }

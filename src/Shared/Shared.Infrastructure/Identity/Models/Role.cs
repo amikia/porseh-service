@@ -31,6 +31,6 @@ public class RoleConfiguration : BaseEntityConfiguration<Role, Guid>
         builder.HasMany(x => x.UserRoles)
             .WithOne(x => x.Role)
             .HasForeignKey(x => x.RoleId)
-            .OnDelete(DeleteBehavior.Cascade);
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }

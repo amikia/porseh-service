@@ -54,6 +54,6 @@ public class ResponseConfiguration : BaseEntityConfiguration<Response, Guid>
         builder.HasMany(x => x.Answers)
             .WithOne(x => x.Response)
             .HasForeignKey(x => x.ResponseId)
-            .OnDelete(DeleteBehavior.Cascade);
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }
